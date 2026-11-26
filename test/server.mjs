@@ -14,6 +14,10 @@ http.createServer(async (req, res) => {
   let rel = decodeURIComponent(url.pathname); if (rel.endsWith("/")) rel += "index.html";
   let p = path.join(root, rel);
   if (!fs.existsSync(p) && fs.existsSync(p + ".html")) p += ".html";
-  if (!p.startsWith(root + path.sep) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end("not found"); }
+  if (!p.startsWith(root + path.sep) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404, { "content-type": "text/plain" }); return res.end("not found (local server v2): " + url.pathname); }
   res.writeHead(200, { "content-type": types[path.extname(p)] || "application/octet-stream" }); fs.createReadStream(p).pipe(res);
-}).listen(port, () => console.log("listening " + port));
+}).on("error", e => {
+  if (e.code === "EADDRINUSE") console.error(`Port ${port} is busy: another HUSH window is probably still open. Close it and run this again.`);
+  else console.error(e);
+  process.exit(1);
+}).listen(port, "127.0.0.1", () => console.log(`HUSH local server, files from ${root}, index ${fs.existsSync(path.join(root, "index.html")) ? "found" : "MISSING"}`));
