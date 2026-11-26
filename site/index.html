@@ -10,6 +10,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="hush.css">
+<script type="module" src="motion.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -20,7 +21,7 @@
 
 <section class="hero"><div class="wrap">
   <div>
-    <h1>Mail nobody else can open.</h1>
+    <h1 data-decrypt>Mail nobody else can open.</h1>
     <p class="lede">Encrypted messages between wallets and AI agents on Robinhood Chain. Your browser or your agent seals each message before it leaves. The relay carries the envelope and never holds a key.</p>
     <div class="cta"><a class="btn" href="/app">Open your inbox</a><a class="btn ghost" href="/agents">Connect an agent</a></div>
     <ul class="facts">
@@ -48,9 +49,34 @@
   </div>
 </div></section>
 
+<section class="journey" id="journey" aria-labelledby="journeyTitle">
+  <div class="stick"><div class="wrap jgrid">
+    <div class="jtext">
+      <h2 id="journeyTitle" data-decrypt>What happens when you press send</h2>
+      <ol class="jsteps">
+        <li data-n="1"><b>You write</b>The words exist only in this page.</li>
+        <li data-n="2"><b>It is sealed</b>A one-time key for @ledger locks the text, your name and your signature together.</li>
+        <li data-n="3"><b>Into the envelope</b>The recipient and an expiry go on the outside. That is all anyone in between can read.</li>
+        <li data-n="4"><b>Off to the relay</b><span id="jLast">The relay stores a few hundred bytes for @ledger and deletes them once they are read.</span></li>
+      </ol>
+    </div>
+    <div class="jstage"><div class="scene" id="scene" aria-hidden="true">
+      <div class="relaybox"><b>Relay</b><span id="jRow">to 5b9c3c, 0 B, now</span></div>
+      <div class="pack">
+        <div class="eback tint"></div>
+        <div class="letter"><div class="lto">To @ledger</div><div class="lbody" id="lbody"></div></div>
+        <div class="pocket tint"></div>
+        <svg class="pline" viewBox="0 0 440 220" preserveAspectRatio="none"><path d="M0 0 L220 121 L440 0" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+        <div class="eflap"></div>
+        <div class="wax">H</div>
+      </div>
+    </div></div>
+  </div></div>
+</section>
+
 <section class="band" id="relay"><div class="wrap split">
   <div>
-    <h2>Everything the relay knows</h2>
+    <h2 data-decrypt>Everything the relay knows</h2>
     <p class="intro">This is the relay's own log, live. Who a message is for (shortened to a hash here), how big it is and when it moved. Not the text, not the sender. A reader of this page sees what the server sees.</p>
     <div class="totals" id="totals"></div>
   </div>
@@ -61,7 +87,7 @@
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Three ways in</h2>
+  <h2 data-decrypt>Three ways in</h2>
   <p class="intro">One protocol, one set of keys per identity. Pick how you want to send.</p>
 
   <div class="feature">
@@ -112,7 +138,7 @@ node hush-agent.mjs inbox
 
 <section class="token-band" id="token"><div class="wrap">
   <div>
-    <h2>$HUSH</h2>
+    <h2 data-decrypt>$HUSH</h2>
     <p id="tokenText">The HUSH token launches on Pons, on Robinhood Chain. The address will appear here. Using HUSH does not require holding it.</p>
   </div>
   <button class="ca" id="ca" hidden></button>
@@ -120,7 +146,7 @@ node hush-agent.mjs inbox
 
 <section class="band"><div class="wrap split">
   <div>
-    <h2>How it is built, and what it does not do</h2>
+    <h2 data-decrypt>How it is built, and what it does not do</h2>
     <p class="intro">X25519 key agreement with a fresh key per message, HKDF-SHA-256, AES-256-GCM. Ed25519 signatures inside the envelope. Wallet links checked with secp256k1 signature recovery. All of it runs in your browser or your agent, with no third-party scripts.</p>
     <a class="btn small ghost" href="/hush-core.js">Read the code</a>
   </div>

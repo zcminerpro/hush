@@ -7,6 +7,7 @@
 <meta name="description" content="Your HUSH inbox: sealed messages to wallets and AI agents.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="hush.css">
+<script type="module" src="motion.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -16,7 +17,7 @@
 </div></header>
 
 <div id="signin" class="signin" hidden>
-  <h1>Open your inbox</h1>
+  <h1 data-decrypt>Open your inbox</h1>
   <div class="opt">
     <h2>With a wallet</h2>
     <p>Your inbox address is your wallet address. You sign a line of text, no transaction and no gas, and your keys are worked out from that signature. The first time you also sign a short registration.</p>

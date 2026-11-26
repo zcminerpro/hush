@@ -1,6 +1,7 @@
 import * as H from "./hush-core.js";
 import { CONFIG, DROP_INIT } from "./config.js";
 import { $, el, toast, ago, api, wireChrome } from "./ui.js";
+import { scramble, vt } from "./motion.js";
 wireChrome();
 
 const LS = {
@@ -18,6 +19,7 @@ let me = null;            // { id, keys, kind }
 let threads = {};         // peer -> { items: [], unread: 0 }
 let current = null;       // open peer id
 let pollTimer = 0;
+let fresh = null;         // incoming message to decrypt on screen
 
 // ---------- lookups, with key pinning for names ----------
 const cache = new Map();
@@ -123,12 +125,14 @@ async function openThread(peer) {
   const id = H.normId(peer); $("#newErr").textContent = "";
   if (!id) { $("#newErr").textContent = "That is not a name or a 0x address."; return; }
   if (id === me.id) { $("#newErr").textContent = "That is you."; return; }
-  showTab("msg");
-  current = id; threads[id] ||= { items: [], unread: 0 }; threads[id].unread = 0; saveThreads();
-  $("#blank").hidden = true; $("#convo").hidden = false;
-  $("#peerName").textContent = H.showId(id); $("#peerName").title = id;
-  $("#peerInfo").textContent = "Checking their inbox...";
-  renderThreads(); renderMsgs();
+  vt(() => {
+    showTab("msg", true);
+    current = id; threads[id] ||= { items: [], unread: 0 }; threads[id].unread = 0; saveThreads();
+    $("#blank").hidden = true; $("#convo").hidden = false;
+    $("#peerName").textContent = H.showId(id); $("#peerName").title = id;
+    $("#peerInfo").textContent = "Checking their inbox...";
+    renderThreads(); renderMsgs();
+  });
   const r = await lookup(id);
   if (current !== id) return;
   $("#peerInfo").textContent = !r ? "No HUSH inbox here yet. They need to open one before you can write."
@@ -144,7 +148,9 @@ function renderMsgs() {
   if (!t.items.length) box.append(el("p", { class: "note", style: "margin:auto;text-align:center" }, "Messages are sealed in this page before they are sent."));
   for (const m of t.items) {
     const note = m.dir === "out" ? `sealed ${ago(m.ts)}` : m.ok ? `signature verified, ${ago(m.ts)}` : `not verified: ${m.note || "unknown"}. Do not trust who it claims to be from.`;
-    box.append(el("div", { class: "msg " + (m.dir === "out" ? "me" : "") + (m.dir === "in" && !m.ok ? " bad" : "") }, m.body, el("span", { class: "m" }, note)));
+    const b = el("span", { class: "mb" }, m.body);
+    box.append(el("div", { class: "msg " + (m.dir === "out" ? "me" : "") + (m.dir === "in" && !m.ok ? " bad" : "") }, b, el("span", { class: "m" }, note)));
+    if (m === fresh) { fresh = null; scramble(b, m.body, Math.min(1400, 500 + m.body.length * 6)); }
   }
   box.scrollTop = box.scrollHeight;
 }
@@ -179,7 +185,9 @@ async function poll() {
         done.push(env.key);
         if (!r.m || r.why === "duplicate" || r.why === "not addressed to you") continue;
         seen.add(r.m.id);
-        push(r.m.from, { dir: "in", body: String(r.m.body), ts: r.m.ts, ok: r.ok, note: r.why });
+        const item = { dir: "in", body: String(r.m.body), ts: r.m.ts, ok: r.ok, note: r.why };
+        if (r.m.from === current) fresh = item;
+        push(r.m.from, item);
       } catch { /* cannot open with this key: leave it on the relay */ }
     }
     LS.set("seen." + me.id, [...seen].slice(-3000));
@@ -189,8 +197,9 @@ async function poll() {
 }
 
 // ---------- tabs ----------
-function showTab(which) {
+function showTab(which, inner) {
   const drop = which === "drop";
+  if (!inner && ($("#paneDrop").hidden !== !drop)) return vt(() => showTab(which, true));
   $("#tabMsg").setAttribute("aria-selected", String(!drop)); $("#tabDrop").setAttribute("aria-selected", String(drop));
   $("#paneMsg").hidden = drop; $("#paneDrop").hidden = !drop;
   if (drop) setupDrop();

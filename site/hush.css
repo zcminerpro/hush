@@ -220,3 +220,69 @@ details.restore summary { cursor: pointer; font-size: 14px; color: var(--muted);
   .convo-head { padding: 14px 16px; }
 }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 12px 18px; font-size: 15px; z-index: 50; max-width: calc(100% - 32px); }
+
+/* ---------- Motion ---------- */
+/* Pointer-reactive tint: the security pattern drifts a few pixels with the cursor. */
+.tint { background-position: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 10px), calc(var(--mx, 0) * -6px) 0, 0 calc(var(--my, 0) * 6px); }
+
+/* Decrypt effect: the visible text is a scramble while the real text is read to assistive tech. */
+[data-decrypt].scrambling { font-variant-numeric: tabular-nums; }
+.dx-live { display: inline; }
+
+/* Page transitions between Home, Inbox and Agents */
+@view-transition { navigation: auto; }
+.top { view-transition-name: topbar; }
+h1[data-decrypt] { view-transition-name: page-title; }
+::view-transition-old(root) { animation: vt-out .22s ease-in both; }
+::view-transition-new(root) { animation: vt-in .32s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-group(page-title) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+#convo { view-transition-name: convo; }
+::view-transition-old(convo) { animation: vt-out .16s ease-in both; }
+::view-transition-new(convo) { animation: vt-in .26s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* Scroll story: a letter becomes an envelope */
+.journey { position: relative; height: 420vh; border-top: 1px solid var(--rule); }
+.journey .stick { position: sticky; top: var(--head, 61px); height: calc(100vh - var(--head, 61px)); display: flex; align-items: center; overflow: hidden; }
+.jgrid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; width: 100%; }
+.jtext h2 { font: 700 clamp(40px, 5vw, 64px)/.92 var(--display); margin: 0 0 26px; }
+.jsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.jsteps li { position: relative; padding: 12px 0 12px 46px; color: var(--muted); border-top: 1px solid var(--rule); transition: color .25s; }
+.jsteps li::before { content: attr(data-n); position: absolute; left: 0; top: 10px; font: 700 30px/1 var(--display); color: var(--rule); transition: color .25s; }
+.jsteps li b { display: block; color: var(--muted); font-size: 19px; transition: color .25s; }
+.jsteps li.on { color: var(--ink); }
+.jsteps li.on b { color: var(--ink); }
+.jsteps li.on::before { color: var(--seal); }
+.jstage { position: relative; min-width: 0; height: 420px; }
+.scene { position: absolute; left: 50%; top: 50%; width: 560px; height: 420px; transform-origin: center; perspective: 1400px; transform: translate(-50%, -50%); }
+.pack { position: absolute; inset: 0; transform-origin: 280px 290px; will-change: transform; }
+.eback, .pocket { position: absolute; left: 60px; top: 180px; width: 440px; height: 220px; border: 1.5px solid var(--ink); }
+.eback { z-index: 1; }
+.pocket { z-index: 3; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); border: 0; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pline { position: absolute; left: 60px; top: 180px; width: 440px; height: 220px; z-index: 3; color: var(--ink); pointer-events: none; }
+.eflap { position: absolute; left: 60px; top: 180px; width: 440px; height: 128px; transform-origin: 50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%); background: var(--tint-soft); z-index: 4; backface-visibility: visible; }
+.eflap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + .5px), transparent calc(50% + .5px)) left / 50% 100% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + .5px), transparent calc(50% + .5px)) right / 50% 100% no-repeat; }
+.letter { position: absolute; left: 90px; top: 12px; width: 380px; height: 250px; z-index: 2; background: var(--paper); border: 1.5px solid var(--ink); padding: 18px 20px; overflow: hidden; transform-origin: 50% 0; box-shadow: 0 18px 40px -24px rgba(22, 26, 51, .45); }
+.letter .lto { font: 700 15px/1.2 var(--body); margin-bottom: 12px; }
+.letter .lbody { font: 400 14px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.letter .lbody .c { color: var(--tint); }
+.wax { position: absolute; left: 252px; top: 280px; width: 56px; height: 56px; border-radius: 50%; background: var(--seal); color: #fff; display: grid; place-items: center; font: 700 17px/1 var(--display); z-index: 5; box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--seal) 72%, #000), 0 6px 14px -6px rgba(0, 0, 0, .5); opacity: 0; }
+.relaybox { position: absolute; right: 0; top: 0; width: 210px; border: 1.5px solid var(--ink); background: var(--sheet); padding: 10px 12px; font-size: 13px; opacity: 0; z-index: 6; }
+.relaybox b { display: block; font: 700 20px/1 var(--display); margin-bottom: 4px; }
+.relaybox span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+@media (max-width: 900px) {
+  .journey { height: 380vh; }
+  .jgrid { grid-template-columns: 1fr; gap: 6px; align-content: center; }
+  .jtext h2 { font-size: 34px; margin-bottom: 10px; }
+  .jsteps li { display: none; padding: 8px 0 8px 40px; border: 0; }
+  .jsteps li.on { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey { height: auto; padding: 56px 0; }
+  .journey .stick { position: static; height: auto; }
+  .jsteps li { color: var(--ink); } .jsteps li b { color: var(--ink); }
+  .jsteps li { display: block !important; }
+  .tint { background-position: 0 0; }
+  @view-transition { navigation: none; }
+}
