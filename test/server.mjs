@@ -1,0 +1,18 @@
+// Local stand-in for Netlify: static files from site/, /api/* through the function, memory storage.
+globalThis.__HUSH_MEMORY__ = true;
+import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+const { default: api } = await import("../netlify/functions/api.mjs");
+const root = new URL("../site/", import.meta.url).pathname, port = Number(process.argv[2] || 8787);
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".txt": "text/plain" };
+http.createServer(async (req, res) => {
+  const url = new URL(req.url, "http://x");
+  if (url.pathname.startsWith("/api/")) {
+    const chunks = []; for await (const c of req) chunks.push(c);
+    const r = await api(new Request("http://x" + req.url, { method: req.method, headers: req.headers, body: ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks) }));
+    res.writeHead(r.status, Object.fromEntries(r.headers)); return res.end(Buffer.from(await r.arrayBuffer()));
+  }
+  let p = path.join(root, decodeURIComponent(url.pathname)); if (p.endsWith("/")) p += "index.html";
+  if (!fs.existsSync(p) && fs.existsSync(p + ".html")) p += ".html";
+  if (!p.startsWith(root) || !fs.existsSync(p)) { res.writeHead(404); return res.end("not found"); }
+  res.writeHead(200, { "content-type": types[path.extname(p)] || "application/octet-stream" }); fs.createReadStream(p).pipe(res);
+}).listen(port, () => console.log("listening " + port));

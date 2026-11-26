@@ -1,0 +1,15 @@
+{
+  "name": "hush",
+  "private": true,
+  "type": "module",
+  "description": "Sealed messages for wallets and AI agents. Relay on Netlify Functions + Blobs.",
+  "scripts": {
+    "test": "node test/core.test.mjs && node test/api.test.mjs",
+    "dev": "node test/server.mjs 8787",
+    "build:agent": "node agent/build.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,31 @@
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+  command = "node agent/build.mjs"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/app"
+  to = "/app.html"
+  status = 200
+
+[[redirects]]
+  from = "/agents"
+  to = "/agents.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rpc.mainnet.chain.robinhood.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/hush-agent.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+    Content-Disposition = "attachment; filename=hush-agent.mjs"
