@@ -41,8 +41,3 @@ async function poll() {
 }
 poll(); setInterval(() => document.visibilityState === "visible" && poll(), 5000);
 
-if (CONFIG.TOKEN_CA) {
-  $("#tokenText").textContent = `${CONFIG.TICKER} is live on Pons, on Robinhood Chain. Using HUSH does not require holding it. Tap the address to copy it.`;
-  const b = $("#ca"); b.hidden = false; b.textContent = CONFIG.TOKEN_CA;
-  b.onclick = () => navigator.clipboard.writeText(CONFIG.TOKEN_CA).then(() => toast("Address copied"));
-}

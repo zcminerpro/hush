@@ -26,5 +26,22 @@ export function wireChrome() {
     else { t.textContent = CONFIG.TICKER + " soon"; t.href = "/#token"; }
   }
   document.querySelectorAll("[data-x]").forEach(a => { if (CONFIG.X_URL) { a.href = CONFIG.X_URL; a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
+  document.querySelectorAll("[data-ca]").forEach(renderCA);
   document.querySelectorAll("[data-gh]").forEach(a => { if (CONFIG.GITHUB_URL) a.href = CONFIG.GITHUB_URL; else a.remove(); });
+}
+
+// Contract address box: a reserved slot before launch, address + copy + buy after.
+export function renderCA(box) {
+  const ca = CONFIG.TOKEN_CA;
+  box.classList.toggle("live", !!ca);
+  if (!ca) {
+    box.replaceChildren(el("span", { class: "lab" }, "CA"), el("span", { class: "val" }, "Contract address appears here at launch"));
+    return;
+  }
+  const copy = el("button", { class: "cbtn", type: "button", onclick: () => navigator.clipboard.writeText(ca).then(() => toast("Contract address copied"), () => toast(ca, 8000)) }, "Copy");
+  box.replaceChildren(
+    el("span", { class: "lab" }, "CA"),
+    el("span", { class: "val", title: ca }, ca),
+    copy,
+    el("a", { class: "cbtn buy", href: CONFIG.PONS_URL.replace(/\/$/, "") + "/launchpad/" + ca, target: "_blank", rel: "noopener" }, "Buy on Pons"));
 }

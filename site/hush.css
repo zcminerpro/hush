@@ -200,8 +200,8 @@ pre.code .c { color: var(--stamp); opacity: .85; }
 .token-band { position: relative; background: var(--wax); color: var(--white); padding: 76px 0; overflow: hidden; }
 .token-band .wrap { display: flex; gap: 40px; align-items: center; justify-content: space-between; flex-wrap: wrap; position: relative; }
 .token-band h2 { font: 700 clamp(96px, 16vw, 220px)/.8 var(--display); margin: 0; text-shadow: 6px 6px 0 var(--navy); }
-.token-band p { margin: 14px 0 0; max-width: 34em; font-size: 18px; }
-.token-band .ca { font: 400 14px/1.4 var(--mono); padding: 14px 16px; border: 2.5px solid var(--navy); background: var(--white); color: var(--navy); cursor: pointer; word-break: break-all; text-align: left; box-shadow: var(--hard); }
+.token-band p { margin: 30px 0 0; max-width: 34em; font-size: 18px; }
+.token-band .ca-old { font: 400 14px/1.4 var(--mono); padding: 14px 16px; border: 2.5px solid var(--navy); background: var(--white); color: var(--navy); cursor: pointer; word-break: break-all; text-align: left; box-shadow: var(--hard); }
 .token-band .ca:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--navy); }
 
 footer { padding: 36px 0 52px; font-size: 14px; background: var(--navy); color: rgba(255, 255, 255, .8); }
@@ -372,3 +372,20 @@ h1[data-decrypt] { view-transition-name: page-title; }
 .lcard.enter .lstamp { animation: slam .5s .35s cubic-bezier(.3, 1.8, .5, 1) both; }
 @keyframes land { from { opacity: 0; transform: translateY(-60px) rotate(calc(var(--tilt, 0deg) - 10deg)) scale(.9); } }
 @keyframes slam { from { opacity: 0; transform: scale(2.4) rotate(-20deg); } }
+
+/* ---------- Contract address slot ---------- */
+.cabox { display: flex; align-items: stretch; flex-wrap: wrap; background: var(--white); color: var(--navy); border: 2.5px solid var(--navy); box-shadow: var(--hard); max-width: 100%; }
+.cabox .lab { display: grid; place-items: center; padding: 12px 16px; background: var(--navy); color: var(--stamp); font: 700 24px/1 var(--display); }
+.cabox .val { flex: 1 1 240px; padding: 14px 16px; font: 400 15px/1.35 var(--mono); word-break: break-all; display: flex; align-items: center; }
+.cabox:not(.live) { border-style: dashed; box-shadow: none; background: rgba(255, 255, 255, .92); }
+.cabox:not(.live) .val { font-family: var(--body); font-weight: 700; color: var(--muted); }
+.cabox .cbtn { all: unset; cursor: pointer; display: grid; place-items: center; padding: 12px 18px; font: 700 15px/1 var(--body); border-left: 2.5px solid var(--navy); background: var(--stamp); }
+.cabox .cbtn:hover { background: var(--navy); color: var(--white); }
+.cabox .cbtn.buy { background: var(--navy); color: var(--white); }
+.cabox .cbtn.buy:hover { background: var(--cobalt); }
+.cabox .cbtn:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+.token-band .cabox { flex: 1 1 420px; max-width: 620px; }
+.hero .cabox.small { margin-top: 26px; max-width: 560px; }
+.hero .cabox.small .lab { font-size: 20px; padding: 10px 14px; }
+.hero .cabox.small .val { font-size: 13px; padding: 11px 14px; }
+@media (max-width: 640px) { .cabox .cbtn { flex: 1 1 auto; border-left: 0; border-top: 2.5px solid var(--navy); } .cabox .cbtn + .cbtn { border-left: 2.5px solid var(--navy); } }
