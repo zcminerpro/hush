@@ -1,7 +1,7 @@
 [build]
   publish = "site"
   functions = "netlify/functions"
-  command = "node agent/build.mjs"
+  command = "node agent/build.mjs https://hushonrh.xyz"
 
 [functions]
   node_bundler = "esbuild"
