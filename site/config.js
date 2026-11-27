@@ -1,7 +1,7 @@
 // Site settings. Fill these in as things go live.
 export const CONFIG = {
   TICKER: "$HUSH",
-  TOKEN_CA: "0xeb0c444945e1554b18e72d9d454f308c0e1a0aac",
+  TOKEN_CA: "",            // token contract address once launched on Pons
   PONS_URL: "https://ponsfamily.com",
   X_URL: "https://x.com/hushonrh",
   GITHUB_URL: "",
