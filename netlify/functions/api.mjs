@@ -153,6 +153,11 @@ export default async (req) => {
     if (path === "send") { if (body?.env?.to === "quiet") await quiet(); return send(body); }
     if (path === "inbox") return inbox(body);
     if (path === "ack") return ack(body);
+    if (path === "has") {
+      const list = (Array.isArray(body.ids) ? body.ids : []).slice(0, 60).map(H.normId).filter(Boolean), s = await ids();
+      const found = await Promise.all(list.map(async id => (await s.get("id/" + id)) ? id : null));
+      return json({ has: found.filter(Boolean) });
+    }
     return fail(404, "Unknown endpoint.");
   } catch (e) { console.error(e); return fail(500, "Relay error. Try again in a moment."); }
 };

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH: write to the dev</title>
+<meta name="description" content="New coins on Pons as they launch, each with the wallet that launched it. Write to the dev, sealed.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hush.css">
+<script type="module" src="motion.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="/"><i aria-hidden="true"></i>HUSH</a>
+  <nav aria-label="Main"><a href="/app">Inbox</a><a href="/launches" aria-current="page">Launches</a><a href="/agents">Agents</a><a href="/#relay">Relay</a></nav>
+  <a class="token" href="/#token">$HUSH</a>
+</div></header>
+
+<section class="lhead blue"><div class="wrap">
+  <div>
+    <h1 data-decrypt>Write to the dev</h1>
+    <p class="lede">New coins on Pons, the moment they launch, each with the wallet that launched it. Ask the dev anything in a sealed message that only they can open.</p>
+  </div>
+  <form class="find" id="find">
+    <label for="findIn">Any Pons coin</label>
+    <div class="row" style="flex-wrap:nowrap"><input id="findIn" placeholder="Paste the token address, 0x..." autocomplete="off" spellcheck="false"><button class="btn" type="submit">Find the dev</button></div>
+    <div class="err" id="findErr" aria-live="polite"></div>
+  </form>
+</div></section>
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="band" style="padding-top:44px"><div class="wrap">
+  <div class="lbar"><span class="live" id="live">Reading Robinhood Chain</span><span class="note" id="lcount"></span></div>
+  <div class="cards" id="cards" aria-live="polite"></div>
+  <p class="note" id="lempty" hidden>No launches in the last two hours. New ones will land here as they happen.</p>
+</div></section>
+
+<footer><div class="wrap"><span>Launch data is read straight from Robinhood Chain. HUSH is not affiliated with Pons.</span><nav><a href="/">Home</a><a href="/app">Inbox</a></nav></div></footer>
+<script type="module" src="launches.js"></script>
+</body>
+</html>
