@@ -3,7 +3,7 @@ export const CONFIG = {
   TICKER: "$HUSH",
   TOKEN_CA: "",            // token contract address once launched on Pons
   PONS_URL: "https://ponsfamily.com",
-  X_URL: "",               // e.g. https://x.com/yourhandle
+  X_URL: "https://x.com/hushonrh",
   GITHUB_URL: "",
   CHAIN_ID: 4663,
   CHAIN_NAME: "Robinhood Chain",

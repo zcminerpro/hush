@@ -25,6 +25,6 @@ export function wireChrome() {
     if (CONFIG.TOKEN_CA) { t.textContent = CONFIG.TICKER + " " + CONFIG.TOKEN_CA.slice(0, 6) + "..." + CONFIG.TOKEN_CA.slice(-4); t.href = "/#token"; }
     else { t.textContent = CONFIG.TICKER + " soon"; t.href = "/#token"; }
   }
-  document.querySelectorAll("[data-x]").forEach(a => { if (CONFIG.X_URL) a.href = CONFIG.X_URL; else a.remove(); });
+  document.querySelectorAll("[data-x]").forEach(a => { if (CONFIG.X_URL) { a.href = CONFIG.X_URL; a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
   document.querySelectorAll("[data-gh]").forEach(a => { if (CONFIG.GITHUB_URL) a.href = CONFIG.GITHUB_URL; else a.remove(); });
 }
