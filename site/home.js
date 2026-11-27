@@ -12,7 +12,8 @@ async function reseal() {
   if (!text) { env.classList.remove("sealed"); $("#ct").textContent = "Write something below. It is encrypted in this page as you type."; $("#size").textContent = "Nothing sealed yet."; return; }
   const e = await H.seal(demo.x, "ledger", { from: "you", to: "ledger", ts: Date.now(), id: "demo", body: text, sig: "" }, Date.now() + 864e5);
   if (my !== n) return;
-  $("#ct").textContent = e.ct; env.classList.add("sealed");
+  $("#ct").textContent = e.ct;
+  if (!env.classList.contains("sealed")) { env.classList.add("sealed"); env.classList.remove("bump"); void env.offsetWidth; env.classList.add("bump"); }
   $("#size").textContent = `Sealed: ${H.envBytes(e).length} bytes, opens with one key.`;
 }
 draft.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(reseal, 90); });
@@ -30,6 +31,10 @@ async function poll() {
       el("td", { class: "k" }, words[e.kind] || e.kind), el("td", { class: "h" }, "to " + e.to), el("td", { class: "n" }, e.bytes ? e.bytes + " B" : ""), el("td", { class: "n" }, ago(e.t))));
     lastT = f.events[0]?.t || lastT;
     $("#feedEmpty").hidden = f.events.length > 0;
+    if (f.events.length >= 3) {
+      const items = f.events.slice(0, 12).map(e => el("span", {}, el("b", {}, words[e.kind] || e.kind), `to ${e.to}${e.bytes ? ", " + e.bytes + " B" : ""}, ${ago(e.t)}`));
+      $("#ticker").replaceChildren(...items, ...items.map(n => n.cloneNode(true)));
+    }
     const t = f.totals || {};
     $("#totals").replaceChildren(...[["sealed", "envelopes sealed"], ["opened", "opened and deleted"], ["registered", "inboxes"]].map(([k, l]) => el("div", {}, el("b", {}, String(t[k] || 0)), el("span", {}, l))));
   } catch { $("#live").textContent = "Relay offline"; $("#live").classList.remove("on"); }
